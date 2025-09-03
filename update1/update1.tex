@@ -1,0 +1,237 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, ctex, amssymb, color}
+
+\title{discussion1}
+\author{Rui Peng}
+\date{2025.7.29}
+
+\begin{document}
+    \maketitle
+        \section{Scenario Setting}
+            HEI\textcolor{red}{(Holographic Entanglement Inequality)}:
+            \begin{equation}
+                \sum_{i = 1}^{l} \alpha_i S(I_i) \geq \sum_{j = 1}^{r} \beta_j S(J_j)
+            \end{equation}
+
+            We assume that all regions are mutually distinct.
+
+            Let $X = \emptyset$. It is straightforward to see the effect on the original HEI, but what operations should be performed on the contraction table?
+
+            First, classify and reorder these regions to facilitate the subsequent steps.
+
+            For example, the LHS can be reordered as
+            \begin{equation}
+            \underbrace{I_1, I_2, \cdots, I_m}_{contain \; X}, \underbrace{I_{m+1}, \cdots, I_l}_{do \; not \; contain \; X}
+            \end{equation}
+
+            For convenience, we denote $I_a, I_{a+1}, \cdots, I_b$ as $I_{a:b}$.
+
+            The following rules are observed:
+            \begin{itemize}
+            \item $I_{1:m}$ contain $X$, $I_{m+1:l}$ do not contain $X$;
+            \item Within $I_{1:m}$, regions that may be eliminated (those involving $X$, left-side internal merging, or left-right merging) are placed at the front, while those that require no further action after eliminating $X$ are placed at the back. In particular, if $I_{1:m}$ contains $X$, let $I_1 = X$;
+            \end{itemize}
+
+            The same rule is applied to the RHS.
+
+        \section{Operations}
+        First, perform as many operations as possible without altering the original contraction map. If any issues arise, revisit and make adjustments.
+        \subsection{Eliminating $X$}
+        There are three cases (according to the assumption, $I_1$ and $J_1$ are not both $X$):
+        \begin{enumerate}
+            \item Neither is $X$: keep the original form.
+            \item $I_1 = X, J_1 \neq X$: select all inequalities with $x_1 = 0$.
+            \item $I_1 \neq X, J_1 = X$:
+            Consider the original $||f(x)-f(x')||_\beta = \alpha_1 | f(x)_1 - f(x')_1| + ||f(x)-f(x')||_{\neq1}$. Try directly removing the first column, then
+            \begin{equation}
+            ||f(x)-f(x')||_{\beta,new} = ||f(x)-f(x')||_{\neq1} \leq ||f(x)-f(x')||_\beta \leq ||x-x'||_{\alpha}
+            \end{equation}
+
+
+            \textcolor{red}{where $||f(x)-f(x')||_{\neq1} = \sum_{j=2}^r \beta_j |f(x)_j - f(x')_j|$.}
+
+            This will not break the contraction map, so the first column can be removed directly.
+        \end{enumerate}
+
+        \subsection{Shifting and Merging Operations}
+
+        $I_i - X$ may be identical to $I_j, J_a - X, J_b$, where $i, j, a, b$ are indices, $I_i, J_a$ contain $X$, and $I_j, J_b$ do not contain $X$.
+
+        \textcolor{red}{where $I_i -X$ denotes the region $I_i$ after removing $X$, and similarly for $J_a - X$. e.g. if $I_i = AX$, then $I_i - X = A$.}
+
+        \textcolor{red}{First, Due to the reordering step, we can assume $i < j, a < b$, and since all regions are distinct, we can assume there does not exist another $i'$ ($X \subset I_{i'}$) such that $I_i - X = I_{i'} - X$. Similarly, this holds for $I_j, J_a - X, J_b$.}
+
+        Second, is it possible for more than two of the above four regions to be identical?\textcolor{red}{(i.e. $I_i - X = I_j - X = J_a - X = J_b$(4 regions), $I_i - X = I_j - X = J_a - X$(3 regions))?}
+
+        If all four are identical, then $I_j, J_b$ can be eliminated in advance, \textcolor{red}{which contradicts with $I_j \neq J_a$, because the original HEI cannot be simplified already.}
+
+        If three are identical, there must exist $I_i - X = J_a - X$ (i.e. $I_i = J_a$) or $I_j = J_b$, which is a contradiction.
+
+        Therefore, only two regions can participate in elimination (they must be of the two types $M-X$ and $N$), which can be classified into four cases:
+        \begin{enumerate}
+            \item Two regions on the LHS are merged (denoted as $I_i = AX, I_j = A$)
+            \item Two regions on the RHS are merged (denoted as $J_a = AX, J_b = A$)
+            \item $I_i - X$ on the LHS is identical to $J_b$ on the RHS (denoted as $I_i = AX, J_b = A$)
+            \item $I_j$ on the LHS is identical to $J_a - X$ on the RHS (denoted as $I_j = A, J_a = AX$)
+        \end{enumerate}
+
+        \textbf{Case 1:}
+
+        Consider variables $x, y \in \{ 0, 1\}^l$.
+
+        Original:
+        \begin{equation}
+        ||x-y||_{\alpha} = ||x-y||_{\neq i, j} + \alpha _i |x_i - y_i| + \alpha_j |x_j - y_j|
+        \end{equation}
+
+        \textcolor{red}{where $||x-y||_{\neq i,j} = \sum_{k=1, k \neq i,j}^{l} \alpha_k |x_k - y_k|$.}
+
+        After merging the two columns, the $\alpha$ coefficients are added, and the distance becomes
+        \begin{equation}
+        ||x-y||_{\alpha} = ||x-y||_{\neq i, j} + (\alpha_i + \alpha_j) (0 \; \text{or} \; 1)
+        \end{equation}
+
+        \textcolor{red}{where (0 or 1) means that we currently do not know $x_i$ after merging}.
+
+        If we only keep the branch where $x_i = x_j, y_i = y_j$, the distance does not decrease, so the contraction map still holds, and the number of variables is halved.
+
+        This is also intuitive, because when $AX \rightarrow A$, $A$ and $A$ must be identical. (This is consistent with the physical assumption for the left region.)
+
+        \textbf{Case 2:} Merging two regions on the RHS
+
+        Original:
+        \begin{equation}
+            ||f(x)-f(y)||_{\beta} = ||f(x) - f(y)||_{\neq a, b} + \beta_a |f(x)_a-f(y)_a| + \beta_b |f(x)_b-f(y)_b|
+        \end{equation}
+
+        If we assume the operation is local \textcolor{red}{(meaning that after merging, the value of $f(x)$ depends only on the previous $f(x)_a, f(x)_b$ columns, and not on other $f(y)$ for $y \neq x$)}, then \begin{equation}
+            ||f(x)-f(y)||_{\beta} = ||f(x) - f(y)||_{\neq a, b} + (\beta_a + \beta_b) |g(f(x)_a, f(x)_b)-g(f(y)_a,f(y)_b)|
+        \end{equation}
+
+        Next, we show that nontrivial local operations cannot make $||f(x)-f(y)||_\beta$ non-increasing.
+
+        Proof: To simplify the statement, we need to show
+        \begin{equation}
+            \beta_a |p-r| + \beta_b |q-s| \geq (\beta_a + \beta_b) |g(p,q)-g(r,s)| 
+        \end{equation}
+
+        always holds.
+
+        Suppose, for contradiction, that the operation is nontrivial. Then among $(0,0),(0,1),(1,0),(1,1)$, there must exist two, say $(a,b), (c,d)$, such that
+        $f(a,b)\neq f(c,d)$. Substituting into the above, we get
+        \begin{equation}
+            a\neq c, b\neq d\Rightarrow c = \bar{a}, d = \bar{b}
+        \end{equation}
+
+        Without loss of generality, suppose $f(a,b) = 1$, then $f(\bar{a}, \bar{b}) = 0$. Consider $(a, \bar{b})$:
+        \begin{itemize}
+            \item If $f(a, \bar{b}) = 0$, then comparing with $(a,b)$ gives $\beta_b \geq \beta_a + \beta_b$, a contradiction.
+            \item If $f(a, \bar{b}) = 1$, then comparing with $(\bar{a}, \bar{b})$ gives $\beta_a \geq \beta_a + \beta_b$, also a contradiction.
+        \end{itemize}
+
+        Therefore, nontrivial local operations cannot make $||f(x)-f(y)||_\beta$ non-increasing. Q.E.D.
+
+        However, obviously, due to the existence of boundary conditions, we cannot relax to the trivial case.
+
+        There are two possible approaches:
+
+        1) Relax the boundary condition of $X$ in advance;
+
+        2) Abandon local operations and make global adjustments?
+
+        I tend to prefer 1).
+
+        \textbf{Case 3:}
+
+        This can be further subdivided into three cases, depending on the relationship between $\alpha_i$ and $\beta_a$:
+        
+        1) $\alpha_i = \beta_a$: try removing the corresponding columns on both sides simultaneously
+        \begin{align}
+        &||x-y||_{\alpha} = ||x-y||_{\neq i} + \alpha_i |x_i - y_i| \rightarrow ||x-y||_{\neq i}\\
+        &||f(x)-f(y)||_{\beta} = ||f(x)-f(y)||_{\neq a} + \beta_a |f(x)_a - f(y)_a| \rightarrow ||f(x)-f(y)||_{\neq a}
+        \end{align}
+
+        This is equivalent to relaxing the inequality by $\alpha_i (|f(x)_a-f(y)_a| - |x_i - y_i|)$ \textcolor{red}{(This means that compared to the original $||x-y||_\alpha -||f(x)-f(y)||_\beta \geq 0$, after the operation, the left side adds the relaxed term. If this term is $\geq 0$, the inequality becomes easier to satisfy, i.e., after removing it, the contraction map condition is still satisfied).}
+
+        We require the relaxed term to be $\geq 0$, i.e., we require that there is no case where $x_i \neq y_i$ but $f(x)_a = f(y)_a$.
+
+        We can take the branch $x_i = y_i$, say $x_i = y_i = 0$, so that the relaxed term is $\geq 0$.
+
+        2) $\alpha_i < \beta_a$: after eliminating the term, $\beta_a \rightarrow \beta_a - \alpha_i$. Assume $f$ does not change before and after elimination, then
+        \begin{align}
+        ||x-y||_{\alpha} =& ||x-y||_{\neq i} + \alpha_i |x_i - y_i| \rightarrow ||x-y||_{\neq i} \\
+        ||f(x)-f(y)||_{\beta} =& ||f(x)-f(y)||_{\neq a} + \beta_a |f(x)_a - f(y)_a| \rightarrow \\ 
+        &||f(x)-f(y)||_{\neq a}+ (\beta_a - \alpha_i) |f(x)_a-f(y)_a|
+        \end{align}
+
+        The result is unchanged; we still relax by $\alpha_i (|f(x)_a-f(y)_a| - |x_i - y_i|)$, and in this case we can also take the branch $x_i=y_i=0$.
+
+        3) $\alpha_i > \beta_a$: after eliminating the term, $\alpha_i \rightarrow \alpha_i + \beta_a$
+        \begin{align}
+        ||x-y||_{\alpha} =& ||x-y||_{\neq i} + \alpha_i |x_i - y_i| \rightarrow \\
+        &||x-y||_{\neq i} + (\alpha_i - \beta_a)|x_i - y_i|\\
+        ||f(x)-f(y)||_{\beta} =& ||f(x)-f(y)||_{\neq a} + \beta_a |f(x)_a - f(y)_a| \rightarrow ||f(x)-f(y)||_{\neq a}
+        \end{align}
+
+        We relax by $\beta_a (|x_i - y_i| - |f(x)_a - f(y)_a|)$, i.e., we must not have $x_i = y_i$ and $f(x)_a \neq f(y)_a$.
+
+        However, we do not have enough knowledge about $f$ to guarantee this, so we encounter a difficulty here.
+
+        When $x, y$ are both boundary conditions (suppose the corresponding regions are $P, Q \neq X$), if $x_i=y_i=0$, $P, Q \not \subset AX \Rightarrow P, Q \not \subset A \Rightarrow f(x)_a = f(y)_a = 0$ 
+
+        The case $x_i = y_i = 1$ is similar, so the contraction map between boundary conditions remains unchanged.
+
+        The discussion for 4) is similar to 3).
+
+        An odd phenomenon: if we simultaneously increase $\alpha_i + \Delta, \beta_a + \Delta$ (from the inequality perspective, this is simply adding $\Delta S(A)$ to both sides)\textcolor{red}{(e.g. $S(A)+S(B)\geq S(AB)$, let $\Delta = 1000$, then add $1000 S(A)$ to both side, we can obtain $1001S(A)+S(B) \geq 1000S(A) + S(AB)$)}, then we relax by
+        \begin{equation}
+        (\beta_a + \Delta)(|x_i - y_i| - |f(x)_a - f(y)_a|)
+        \end{equation}
+        With all other contraction tables unchanged, this term adds an extra penalty for $x_i = y_i$ and $f(x)_a \neq f(y)_a$
+        \textcolor{red}{(Here, "penalty" means that if $\Delta$ is very large, in this case the relaxed term becomes a very large negative number, causing the contraction condition to fail)}, so we can conjecture that when $\Delta$ is large enough, it imposes additional constraints on the contraction table.
+
+        Conjecture: If $\Delta_1 > \Delta_2$, then the contraction table for the former is also a contraction table for the latter.
+
+        Proof:
+
+        When $\Delta_1$ is large enough, the penalty prevents the occurrence of $x_i = y_i$ and $f(x)_a \neq f(y)_a$.
+
+        In the case of $+\Delta_1$,
+        \begin{align}
+        ||x-y||_{\alpha} =& ||x-y||_{\neq i} + (\alpha_i + \Delta_1) |x_i - y_i| \\
+        ||f(x)-f(y)||_{\beta} =& ||f(x)-f(y)||_{\neq a} + (\beta_a + \Delta_1) |f(x)_a - f(y)_a|
+        \end{align}
+
+        We require $||x-y||_{\neq i} + (\alpha_i + \Delta_2)|x_i - y_i| \geq ||f(x)-f(y)||_{\neq a} + (\beta_a + \Delta_2) |f(x)_a - f(y)_a|$
+        
+        Let the left side be A, the right side be B.
+
+        Given $A + (\Delta_1 - \Delta_2) |f(x)_a-f(y)_a| \geq B + (\Delta_1 - \Delta_2) |x_i - y_i|$
+
+        If $x_i=y_i$ and $f(x)_a \neq f(y)_a$, then $A + \Delta_1 - \Delta_2 \geq B$ does not imply $A \geq B$, and this case can be excluded by a sufficiently large $\Delta$.
+
+        In all other cases, $A \geq B$ follows. Q.E.D.
+
+        Thus, we can exclude cases where equation (18) is $\leq 0$.
+
+        \section{Summary}
+        \begin{enumerate}
+        \item The basic scenario setting leads to operations only between two terms.
+        \item An isolated $X$ region can be directly eliminated.
+        \item For other cases, except for merging two terms on the right, all can be reduced to taking a specific branch and directly removing the corresponding column, with the contraction map preserved.
+        \item \textbf{Core issues:}
+
+        (1) Is it necessary to modify the boundary condition of $X$?
+
+        (2) Can merging two terms on the right preserve the contraction map (it is known that nontrivial local operations cannot relax the constraint)?
+        \end{enumerate}
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, ctex, amssymb, color, graphics, graphicx, frame, framed}
+
+\title{update2}
+\author{Rui Peng}
+\date{2025.8.7}
+
+\begin{document}
+    \maketitle
+        The remaining unsolved problems in update1.pdf are:
+
+            1) When merging the two regions on the right, can the contraction condition still be satisfied?
+
+            2) Exploit the freedom to trade regions for their complements: can this simplify the problem?
+
+            3) Fundamental regions might always appear together after the elimination of X. How can we find traces of this phenomenon in the contraction table?
+
+            After a week of consideration, I still have not figured out question 1). As for question 2), I think that even if we take the complement, the operations of elimination and combining like terms are still unavoidable. I have not found a way to simplify the process by taking the complement. Therefore, I will continue the discussion within the context set in update1.pdf.
+
+            \textbf{Question about 1):}
+            The Nesting Rule mentioned in previous papers applies to one left region and one right region. The nesting rule within the left region must be followed, but is it necessary to follow the nesting rule within the right region?
+
+            For question 3), in general, I think it is possible to track the changes of boundary conditions (bdy cond.) during the reduction process, and thus see which two regions have been merged.
+
+            If two regions always appear together as a combination, this means their boundary conditions are exactly the same. When constructing the contraction table at the beginning, we are able to identify the boundary conditions corresponding to each region.
+
+            Therefore, identical items in the initial boundary conditions can be directly recognized as the same item. In the following discussion, we will no longer consider such cases that can be merged at the very beginning.
+
+            Next, we introduce the topic from special cases to general ones, starting with examples.
+
+            e.g.
+
+            Let $DEA+EAB+ABC+BCD+CDE \geq BC+CD+DE+EA+AB+ABCDE$ (where $S(X)$ is abbreviated as $X$)
+
+            Its contraction table is as follows:
+            \begin{figure}[!h]
+                \centering
+                \includegraphics[width=0.8\textwidth]{ct1.png}
+            \end{figure}
+
+            \newpage
+
+            The rightmost column indicates the boundary conditions (bdy cond.) for each region.
+
+            Let $E=\emptyset$, and use the elimination method from update1.pdf. The terms to be eliminated are AB and CD.
+
+            First, eliminate AB, which corresponds to the equality case in Case 3, so we take the branch $x_{AB} = 0$ ($x_{AB}$ refers to the value in the AB column).
+
+            The contraction table becomes
+            \begin{figure}[!h]
+                \centering
+                \includegraphics[width=\textwidth]{ct2.png}
+            \end{figure}
+
+            Continue to eliminate CD, which still corresponds to the equality case in Case 3, and take the branch $x_{CD} = 0$. Note that after this operation, the bdy cond. of $B$ and $C$ are merged.
+            \begin{figure}[!h]
+                \centering
+                \includegraphics[width=\textwidth]{ct3.png}
+            \end{figure}
+
+            This indicates that the bdy cond. of $B$ and $C$ are merged during the elimination process.
+
+            From the above example, it can be seen that the merging of bdy cond. indicates that two regions appear in the same form, and the former occurs during the elimination process. Thus, we can carefully examine the four elimination cases mentioned in update1.pdf to analyze under which circumstances the merging of bdy cond. may occur.
+
+            \textbf{Case 1:}
+            The two regions on the left are merged, $I_i = AX, I_j = A$ (note that here A is not necessarily a single region), and after merging, the leftmost column will disappear.
+
+            Consider the boundary conditions (bdy cond.) of two single regions P and Q (the two rows are not identical before this operation). If there exists a column $k$ other than $i, j$ such that the value $x_k$ or $f(x)_k$ in row P is different from that in row Q, then this merging operation cannot merge the two regions P and Q.
+
+            Therefore, only when all other columns are identical is merging possible.
+
+            X does not necessarily need to satisfy the boundary condition, so we do not consider the merging of region X with other regions, also because $X = \emptyset$.
+
+            Thus, there are only three possible cases.
+
+            1) $P,Q \subset I_i,I_j$ i.e. $P, Q \subset A$
+
+            2) $P,Q \not \subset I_i,I_j$ i.e. $P, Q \not \subset A$
+
+            3) WLOG, $P \subset A, Q \not \subset A$
+
+            Introduce the notation $x_{k}^P$ to denote the value of the variable in column $k$ of row P.
+
+            In Case 1 of update1.pdf, our strategy is to keep the branch $x_i=x_j$, and here
+            for the P and Q we consider, regardless of cases 1), 2), or 3), all satisfy $x_i = x_j$, and the variable values after merging remain unchanged.
+
+            However, even if P and Q are identical in all other columns, the difference between P and Q in columns $i, j$ will be fully reflected in the merged column, making it impossible for the two rows to be completely identical after the operation.
+
+            \textbf{Therefore, Case 1 (merging like terms on the left) cannot cause this phenomenon.}
+
+            \textbf{Case 2: Merging two terms on the right}
+
+            \textbf{Similarly, this phenomenon will not occur (in fact, due to the special nature of bdy cond., we can learn more about $f$ here).}
+
+            Case 3 and Case 4 are similar, let consider the Case 3.
+
+            \textbf{Case 3}：
+
+            Case 3 involves the elimination of terms from both the left and right sides, and can be divided into three categories (see update1.pdf),
+
+            1) $\alpha_i = \beta_a$, the left side is $AX$, the right side is $A$.
+
+            Similarly, consider regions $P$ and $Q$, which are not identical before the operation.
+
+            The corresponding variables $x, y$ for $P$ and $Q$ must be different (otherwise they could be merged directly). If merging is possible, $P$ and $Q$ can only differ in the $i$-th column. Suppose $x_i = 0, y_i = 1$, that is, it can only be the case that $P \not\subset A, Q \subset A$.
+
+            Corresponding to the right side, we have $f(x)_a = 0, f(y)_a = 1$, and due to the constraints of the contraction map:
+            \begin{equation}
+                ||x-y||_\alpha = \alpha_i = \beta_a \leq ||f(x)-f(y)||_\beta \Rightarrow ||x-y||_\alpha = ||f(x)-f(y)||_\beta
+            \end{equation}
+
+            \textbf{Therefore, $f$ is saturated and does not have other different items. In this case, as long as there are $P,Q$ whose boundary condition variables differ only at the index corresponding to $I_i$, this phenomenon will occur, and P and Q will be merged.}
+
+            This actually corresponds to the situation in the former example where BC combined together.
+
+            2) $\alpha_i > \beta_a$
+
+            \textbf{In this case, one column on the right will disappear, the independent variable remains unchanged, but merging independent variables is a necessary condition for merging two regions, so this phenomenon cannot occur in this case.}
+
+            3) $\alpha_i < \beta_a$
+
+            The condition for merging is that for $P, Q$, the right side $f$ is identical, and the left side differs only at $I_i$. \textbf{However, this is impossible because we are considering boundary conditions. If the right side $f$ is identical, it will necessarily lead to the left side being identical at $I_i$, so this phenomenon cannot occur. }
+
+            \begin{framed}
+            A question:
+
+                        Q: Why do we only consider merging two regions at a time? Can't we merge three regions at once?
+
+                        A: We cannot merge three regions at once because the table can only be filled with 0/1.
+            \end{framed}
+
+            \noindent
+            \textbf{\large Summary:}
+
+            \textbf{Surprisingly, in the reduction process, the phenomenon of region merging can only occur in the case of left-right elimination ($\alpha_i = \beta_a$)!}
+\end{document}

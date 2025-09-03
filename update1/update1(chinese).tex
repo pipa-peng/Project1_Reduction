@@ -1,0 +1,230 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, ctex, amssymb}
+
+\title{report1}
+\author{Rui Peng}
+\date{\today}
+
+\begin{document}
+    \maketitle
+        \section{Scenario Setting}
+            HEI:
+            \begin{equation}
+                \sum_{i = 1}^{l} \alpha_i S(I_i) \geq \sum_{j = 1}^{r} \beta_j S(J_j)
+            \end{equation}
+
+            We assume that every two regions are distinct from each other.
+
+            Let $X = \emptyset$. It is straightforward to find the consequence on the original HEI, but what operations should we apply to the contraction table?
+
+            First, classify and reorder these regions to simplify the subsequent
+
+        for example, LHS can be reordered to
+        \begin{equation}
+            \underbrace{I_1, I_2, \cdots, I_m}_{contain \; X}, \underbrace{I_{m+1}, \cdots, I_l}_{not \; contain \; X}
+        \end{equation}
+
+        for convenience, we denote $I_a, I_{a+1}, \cdots, I_b$ as $I_{a:b}$
+
+        其中遵循以下规则：
+        \begin{itemize}
+            \item $I_{1:m}$包含X，$I_{m+1:l}$不包含X；
+            \item 在$I_{1:m}$内部，将可能被消去的（X、左边内部合并、左右合并）区域放在前面，消去$X$后不需要额外操作的放在后面，特别地，如果 $I_{1:m}$ 中含有 X，则令 $I_1 = X$；
+        \end{itemize}
+
+        将同样运用到这一规则运用到 RHS 上.
+
+    \section{操作}
+    先在不改变原有contraction map的情况下尽可能多地操作，如果遇到问题再回过头调整.
+    \subsection{消去 X}
+    有三种情况（根据假设，$I_1,J_1$不同为 X）
+    \begin{enumerate}
+        \item 均不为X 维持原样即可
+        \item $I_1 = X, J_1 \neq X$，选取 $x_1 = 0$的所有不等式即可
+        \item $I_1 \neq X, J_1 = X$，
+        考虑原来的 $d_\beta (f(x),f(x')) = \alpha_1 | f(x)_1 - f(x')_1| + d_\beta(f(x),f(x'))_{\neq1}$，尝试直接删去第一列，则
+        \begin{equation}
+            d_\beta (f(x),f(x'))_{new} = d_\beta(f(x),f(x'))_{\neq1} \leq d_\beta (f(x),f(x')) \leq d_\alpha(x, x')
+        \end{equation}
+
+        不会造成contraction map的破坏，可以直接删去.
+    \end{enumerate}
+
+    \subsection{移项操作与合并操作}
+
+    $I_i - X$ 有可能与 $I_j, J_a - X, J_b$ 相同，其中$i,j,a,b$ 为下标，$I_i,J_a$含X，$I_j, J_b$ 不含X
+
+    首先，每个类别不可能再出现一个在上述可能相同的四个区域里（如果出现，则于初始所有区域不相同矛盾）
+    
+    其次，以上四个可能出现两个以上全相同的情况吗？
+
+    若四个全部相同，那么 $I_j,J_b$ 必然可以预先被消掉.
+
+    若三个相同，则必然存在 $I_i - X = J_a - X$（即 $I_i = J_a$） 或 $I_j = J_b$，矛盾.
+
+    故参与消元的仅有可能是两个区域（一定是$M-X,N$两种类型的相同），分为四种情况
+    \begin{enumerate}
+        \item LHS两区域合并(记为 $I_i = AX, I_j = A$)
+        \item RHS两区域合并(记为 $J_a = AX, J_b = A$)
+        \item LHS的 $I_i - X$ 与 RHS 的$J_b$ 相同（记$I_i = AX, J_b = A$）
+        \item LHS的 $I_j$ 与 RHS 的 $J_a - X$ 相同（记$I_j = A, J_a = AX$）
+    \end{enumerate}
+
+    \textbf{情况1:}
+
+    考虑自变量 $x,y \in \{ 0, 1\}^l$
+    
+    原
+    \begin{equation}
+        ||x-y||_{\alpha} = ||x-y||_{\neq i, j} + \alpha _i |x_i - y_i| + \alpha_j |x_j - y_j|
+    \end{equation}
+
+    两列合并后，$\alpha$ 相加，距离变为
+    \begin{equation}
+        ||x-y||_{\alpha} = ||x-y||_{\neq i, j} + (\alpha_i + \alpha_j) (0 \; \text{or} \; 1)
+    \end{equation}
+
+    考虑只保留 $x_i=x_j,y_i=y_j$ 的分支，则距离不减，contraction map仍然成立，且自变量个数减半.
+
+    这也是符合直觉的，因为AX $\rightarrow$ A的时候，$A$与$A$ 必须一致.（此为左区域符合物理的假设）
+
+    
+
+    \textbf{情况2:} RHS两区域合并
+
+    原
+    \begin{equation}
+        ||f(x)-f(y)||_{\beta} = ||f(x) - f(y)||_{\neq a, b} + \beta_a |f(x)_a-f(y)_a| + \beta_b |f(x)_b-f(y)_b|
+    \end{equation}
+
+    如果假设操作局域，则
+    \begin{equation}
+        ||f(x)-f(y)||_{\beta} = ||f(x) - f(y)||_{\neq a, b} + (\beta_a + \beta_b) |g(f(x)_a, f(x)_b)-g(f(y)_a,f(y)_b)|
+    \end{equation}
+
+    下证非平凡的局域操作无法使得$||f(x)-f(y)||_\beta$ 不增
+
+    证：简化一下命题，即证
+    \begin{equation}
+        \beta_a |p-r| + \beta_b |q-s| \geq (\beta_a + \beta_b) |g(p,q)-g(r,s)| 
+    \end{equation}
+
+    恒成立
+
+    反设操作nontrivial，则$(0,0),(0,1),(1,0),(1,1)$中必有两个 $(a,b), (c,d)$ 使得
+    $f(a,b)\neq f(c,d)$，代入上式可得
+    \begin{equation}
+        a\neq c, b\neq d\Rightarrow c = \bar{a}, d = \bar{b}
+    \end{equation}
+
+    不妨设 $f(a,b) = 1$，则 $f(\bar{a}, \bar{b}) = 0$，考虑 $(a, \bar{b})$
+    \begin{itemize}
+        \item 若 $f(a, \bar{b}) = 0$，则与$(a,b)$比较可知 $\beta_b \geq \beta_a + \beta_b$，矛盾
+        \item 若 $f(a, \bar{b}) = 1$，则与$(\bar{a}, \bar{b})$比较可知 $\beta_a \geq \beta_a + \beta_b$，矛盾
+    \end{itemize}
+
+    故非平凡的局域操作无法使得$||f(x)-f(y)||_\beta$ 不增，证毕.
+
+    但是显然，因为bdy. condition的存在，我们不能放松成平凡的情况
+
+    有两种可能的方案：
+
+    1）预先放松X的 bdy. condition；
+
+    2）放弃局域操作，全局调整?
+
+    我倾向于1）.
+
+    \textbf{情况3:}
+
+    又可细分成三种情况讨论，即$\alpha_i, \beta_a$的大小关系
+    
+    1) $\alpha_i = \beta_a$，尝试两边同时删去对应列
+    \begin{align}
+        &||x-y||_{\alpha} = ||x-y||_{\neq i} + \alpha_i |x_i - y_i| \rightarrow ||x-y||_{\neq i}\\
+        &||f(x)-f(y)||_{\beta} = ||f(x)-f(y)||_{\neq a} + \beta_a |f(x)_a - f(y)_a| \rightarrow ||f(x)-f(y)||_{\neq a}
+    \end{align}
+
+    则等价于不等式放宽了 $\alpha_i (|f(x)_a-f(y)_a| - |x_i - y_i|)$
+
+    要求放宽的项 $\geq 0$ ，即要求不出现 $x_i \neq y_i$ 但是 $f(x)_a = f(y)_a$ 的情况
+
+    我们可以取 $x_i = y_i$ 的分支，不妨取 $x_i = y_i = 0$ 的分支，即可使得放宽的项 $\geq 0$
+
+    2) $\alpha_i < \beta_a$，则消项后，$\beta_a \rightarrow \beta_a - \alpha_i$. 先假设消项前后 $f$ 不变，则
+    \begin{align}
+        ||x-y||_{\alpha} =& ||x-y||_{\neq i} + \alpha_i |x_i - y_i| \rightarrow ||x-y||_{\neq i} \\
+        ||f(x)-f(y)||_{\beta} =& ||f(x)-f(y)||_{\neq a} + \beta_a |f(x)_a - f(y)_a| \rightarrow \\ 
+        &||f(x)-f(y)||_{\neq a}+ (\beta_a - \alpha_i) |f(x)_a-f(y)_a|
+    \end{align}
+
+    结果不变，仍放宽了$\alpha_i (|f(x)_a-f(y)_a| - |x_i - y_i|)$，此情形我们同样可以取 $x_i=y_i=0$的分支
+
+    3) $\alpha_i > \beta_a$ 时，则消项后 $\alpha_i \rightarrow \alpha_i + \beta_a$
+    \begin{align}
+        ||x-y||_{\alpha} =& ||x-y||_{\neq i} + \alpha_i |x_i - y_i| \rightarrow \\
+        &||x-y||_{\neq i} + (\alpha_i - \beta_a)|x_i - y_i|\\
+        ||f(x)-f(y)||_{\beta} =& ||f(x)-f(y)||_{\neq a} + \beta_a |f(x)_a - f(y)_a| \rightarrow ||f(x)-f(y)||_{\neq a}
+    \end{align}
+
+    放宽了 $\beta_a (|x_i - y_i| - |f(x)_a - f(y)_a|)$，即不能出现$x_i = y_i$ 且 $f(x)_a \neq f(y)_a$ 的情况.
+    
+    然而我们没有足够的对$f$的知识来保证这一点，于是这里遇到了困难.
+
+    当 $x,y$均为bdy. cond（不妨设对应区域为$P,Q\neq X$），则若 $x_i=y_i=0$，$P,Q \not \subset AX \Rightarrow P, Q \not \subset A \Rightarrow f(x)_a = f(y)_a = 0$ 
+
+    $x_i = y_i = 1$同理，故可知边界条件之间的contraction map保持不变.
+
+    关于4) 的讨论与3)类似.
+
+    一个奇怪的现象：如果同时使得 $\alpha_i + \Delta, \beta_a + \Delta$（在不等式角度，就是简单地两边同时加上了 $\Delta S(A)$），则放宽了
+    \begin{equation}
+        (\beta_a + \Delta)(|x_i - y_i| - |f(x)_a - f(y)_a|)
+    \end{equation}
+    在保持其他contraction table 不变的情况下，这一项凭空增加了对$x_i = y_i$ 且 $f(x)_a \neq f(y)_a$的惩罚，所以可以猜想，在 $\Delta$足够大时，会对contraction table造成额外的约束，
+
+    猜想：$\Delta_1 > \Delta_2$，则前者的contraction table 也是后者的contraction table.
+
+    证明：
+
+    在 $\Delta_1$ 足够大时，惩罚导致不会出现$x_i = y_i$ 且 $f(x)_a \neq f(y)_a$此类的项.
+
+    在 $+\Delta_1$ 的情况下，
+    \begin{align}
+        ||x-y||_{\alpha} =& ||x-y||_{\neq i} + (\alpha_i + \Delta_1) |x_i - y_i| \\
+        ||f(x)-f(y)||_{\beta} =& ||f(x)-f(y)||_{\neq a} + (\beta_a + \Delta_1) |f(x)_a - f(y)_a|
+    \end{align}
+
+    要求 $||x-y||_{\neq i} + (\alpha_i + \Delta_2)|x_i - y_i| \geq ||f(x)-f(y)||_{\neq a} + (\beta_a + \Delta_2) |f(x)_a - f(y)_a|$
+    
+    记左边为A，右边为B.
+
+    已知$A + (\Delta_1 - \Delta_2) |f(x)_a-f(y)_a| \geq B + (\Delta_1 - \Delta_2) |x_i - y_i|$
+
+    若 $x_i=y_i$ 且 $f(x)_a \neq f(y)_a$，则 $A + \Delta_1 - \Delta_2 \geq B \not \Rightarrow A \geq B$，而此情况正好可以通过足够大的 $\Delta$ 排除
+
+    其余情况，均可以推出 $A \geq B$，证毕.
+
+    由此，可以排除掉使得(18)式$\leq 0$ 的情况.
+
+    \section{总结}
+    \begin{enumerate}
+        \item 由基本情景设定可以导出仅有二项之间的操作
+        \item 单独的X区域可直接消去
+        \item 对于其他情况，除右边两项合并之外，都可以转化成取特定的分支并直接删去对应列，contraction map保持
+        \item \textbf{核心的问题}：
+
+        （1）X的bdy. condition是否有必要修改
+
+        （2）右边两项合并的操作是否可以保持contraction map（已知局域的非平凡操作无法使得约束更松弛）
+    \end{enumerate}
+
+
+
+
+
+
+
+
+
+\end{document}
